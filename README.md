@@ -1,4 +1,4 @@
-# Network Penetration Testing, SIEM Profiling & Incident Response Lab
+# Network Penetration Testing, SIEM Profiling & Incident Response
 
 A hands-on security lab built across **Kali Linux** (`192.168.139.226`), **Ubuntu Server** (`192.168.139.38`), and Wireshark**.
 
