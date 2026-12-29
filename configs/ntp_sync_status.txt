@@ -1,0 +1,5 @@
+Containerized VM detected: time synced via host kernel
+               Local time: Tue 2026-12-29 09:56:35 EAT
+           Universal time: Tue 2026-12-29 06:56:35 UTC
+                 RTC time: n/a
+                Time zone: Africa/Kampala (EAT, +0300)

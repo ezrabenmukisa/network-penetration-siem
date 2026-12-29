@@ -1,0 +1,12 @@
+Status: active
+Logging: on (medium)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                   # Allow SSH Management
+80/tcp                     ALLOW IN    Anywhere                   # Allow Load-Balanced HTTP
+22/tcp (v6)                ALLOW IN    Anywhere (v6)              # Allow SSH Management
+80/tcp (v6)                ALLOW IN    Anywhere (v6)              # Allow Load-Balanced HTTP
+
