@@ -6,7 +6,7 @@ A hands-on security lab built across **Kali Linux** (`192.168.139.226`), **Ubunt
 
 ## The Problem & Goal
 
-In small and mid-sized networks, security tools and practices are often tested in isolation—firewalls are configured without verifying how they hold up under real scans, logs sit scattered across separate files with no baseline to spot unusual traffic spikes, and recovery plans are rarely tested after an incident.
+In small and mid-sized networks, security tools and practices are often tested in isolation-firewalls are configured without verifying how they hold up under real scans, logs sit scattered across separate files with no baseline to spot unusual traffic spikes, and recovery plans are rarely tested after an incident.
 
 This lab solves that gap by connecting **offensive testing**, **automated detection**, **forensic evidence preservation**, and **service recovery** into one repeatable workflow:
 
