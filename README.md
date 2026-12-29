@@ -30,7 +30,7 @@ This lab solves that gap by connecting **offensive testing**, **automated detect
 
 ### 1. Normal Baseline Traffic (Wireshark)
 Clean HTTP traffic (`pcaps/baseline_traffic.pcap`) captured over `eth0` prior to running the penetration test.
-![Wireshark Baseline](screenshots/01_wireshark_baseline.png)
+![Wireshark Baseline](screenshots/01_baseline_traffic.png)
 
 ### 2. SIEM Alert Correlation & CVSS Scoring
 The Python profiler detecting the port scan (`CVSS 5.3`), HTTP traffic spike (`CVSS 7.5`), and SSH brute-force attempts (`CVSS 8.1`) from `192.168.139.226`.
@@ -38,7 +38,7 @@ The Python profiler detecting the port scan (`CVSS 5.3`), HTTP traffic spike (`C
 
 ### 3. Nmap SYN Port Scan Capture (Wireshark)
 Filtered view of `pcaps/attack_traffic.pcap` (`tcp.flags.syn == 1 && tcp.flags.ack == 0`) showing rapid port probing from Kali and `[SYN, ACK]` + `[RST]` responses on open ports `22` and `80`.
-![Wireshark Attack Scan](screenshots/03_wireshark_attack_scan.png)
+![Wireshark Attack Scan](screenshots/03_attack_scan.png)
 
 ### 4. Forensics Chain of Custody & AES-256 Recovery
 Preserving incident artifacts with SHA-256 checksums, simulating web node defacement, and restoring normal load-balanced service from an encrypted backup.
