@@ -1,6 +1,6 @@
 # Network Penetration Testing, SIEM Profiling & Incident Response Lab
 
-A hands-on security lab built across **Kali Linux** (`192.168.139.226`), **Ubuntu Server** (`192.168.139.38`), and **macOS Wireshark**.
+A hands-on security lab built across **Kali Linux** (`192.168.139.226`), **Ubuntu Server** (`192.168.139.38`), and Wireshark**.
 
 ---
 
@@ -36,7 +36,7 @@ Clean HTTP traffic (`pcaps/baseline_traffic.pcap`) captured over `eth0` prior to
 The Python profiler detecting the port scan (`CVSS 5.3`), HTTP traffic spike (`CVSS 7.5`), and SSH brute-force attempts (`CVSS 8.1`) from `192.168.139.226`.
 ![SIEM Alerts](screenshots/02_siem_attack_alerts.png)
 
-### 3. Nmap SYN Port Scan Capture (Wireshark)
+### 3. Kali Nmap SYN Port Scan Capture
 Filtered view of `pcaps/attack_traffic.pcap` (`tcp.flags.syn == 1 && tcp.flags.ack == 0`) showing rapid port probing from Kali and `[SYN, ACK]` + `[RST]` responses on open ports `22` and `80`.
 ![Wireshark Attack Scan](screenshots/03_attack_scan.png)
 
