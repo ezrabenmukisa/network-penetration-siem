@@ -1,0 +1,45 @@
+2026-12-29T10:31:29.250212+03:00 ubuntu sudo: mukisabenezra : TTY=/dev/pts/1 ; PWD=/Users/mukisabenezra/Cyber/network-penetration-siem ; USER=root ; COMMAND=/usr/bin/truncate -s 0 /var/log/auth.log /var/log/ufw.log /var/log/nginx/siem_access.log
+2026-12-29T10:31:29.250288+03:00 ubuntu sudo: pam_unix(sudo:session): session closed for user root
+2026-12-29T10:42:14.439828+03:00 ubuntu sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=501)
+2026-12-29T10:42:14.451107+03:00 ubuntu sudo: mukisabenezra : TTY=/dev/pts/1 ; PWD=/Users/mukisabenezra/Cyber/network-penetration-siem ; USER=root ; COMMAND=/usr/bin/timeout 45 tcpdump -i eth0 -w /Users/mukisabenezra/Cyber/network-penetration-siem/pcaps/attack_traffic.pcap host 192.168.139.226
+2026-12-29T10:42:35.613336+03:00 ubuntu sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=501)
+2026-12-29T10:42:35.614308+03:00 ubuntu sudo: mukisabenezra : TTY=/dev/pts/1 ; PWD=/Users/mukisabenezra/Cyber/network-penetration-siem ; USER=root ; COMMAND=/usr/bin/timeout 45 tcpdump -i eth0 -w /Users/mukisabenezra/Cyber/network-penetration-siem/pcaps/attack_traffic.pcap host 192.168.139.226
+2026-12-29T10:42:41.632862+03:00 ubuntu sshd-session[5637]: Connection from 192.168.139.226 port 36673 on 192.168.139.38 port 22 rdomain ""
+2026-12-29T10:42:41.650828+03:00 ubuntu sshd-session[5637]: kex_exchange_identification: Connection closed by remote host
+2026-12-29T10:42:41.650905+03:00 ubuntu sshd-session[5637]: Connection closed by 192.168.139.226 port 36673
+2026-12-29T10:42:41.651273+03:00 ubuntu sshd[310]: srclimit_penalise: ipv4: new 192.168.139.226/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
+2026-12-29T10:42:49.065735+03:00 ubuntu sshd-session[5726]: Connection from 192.168.139.226 port 36560 on 192.168.139.38 port 22 rdomain ""
+2026-12-29T10:42:49.129939+03:00 ubuntu sshd-session[5726]: Invalid user pentest_user from 192.168.139.226 port 36560
+2026-12-29T10:42:49.220725+03:00 ubuntu sshd-session[5726]: Connection closed by invalid user pentest_user 192.168.139.226 port 36560 [preauth]
+2026-12-29T10:42:49.222581+03:00 ubuntu sshd[310]: srclimit_penalise: ipv4: new 192.168.139.226/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication
+2026-12-29T10:42:49.235629+03:00 ubuntu sshd-session[5729]: Connection from 192.168.139.226 port 36562 on 192.168.139.38 port 22 rdomain ""
+2026-12-29T10:42:49.294408+03:00 ubuntu sshd-session[5729]: Invalid user pentest_user from 192.168.139.226 port 36562
+2026-12-29T10:42:49.300141+03:00 ubuntu sshd-session[5729]: Connection closed by invalid user pentest_user 192.168.139.226 port 36562 [preauth]
+2026-12-29T10:42:49.311175+03:00 ubuntu sshd-session[5731]: Connection from 192.168.139.226 port 36566 on 192.168.139.38 port 22 rdomain ""
+2026-12-29T10:42:49.367104+03:00 ubuntu sshd-session[5731]: Invalid user pentest_user from 192.168.139.226 port 36566
+2026-12-29T10:42:49.372363+03:00 ubuntu sshd-session[5731]: Connection closed by invalid user pentest_user 192.168.139.226 port 36566 [preauth]
+2026-12-29T10:42:49.382545+03:00 ubuntu sshd-session[5733]: Connection from 192.168.139.226 port 36580 on 192.168.139.38 port 22 rdomain ""
+2026-12-29T10:42:49.438028+03:00 ubuntu sshd-session[5733]: Invalid user pentest_user from 192.168.139.226 port 36580
+2026-12-29T10:42:49.443478+03:00 ubuntu sshd-session[5733]: Connection closed by invalid user pentest_user 192.168.139.226 port 36580 [preauth]
+2026-12-29T10:42:49.453649+03:00 ubuntu sshd-session[5735]: Connection from 192.168.139.226 port 36588 on 192.168.139.38 port 22 rdomain ""
+2026-12-29T10:42:49.509050+03:00 ubuntu sshd-session[5735]: Invalid user pentest_user from 192.168.139.226 port 36588
+2026-12-29T10:42:49.516932+03:00 ubuntu sshd-session[5735]: Connection closed by invalid user pentest_user 192.168.139.226 port 36588 [preauth]
+2026-12-29T10:42:49.526502+03:00 ubuntu sshd-session[5737]: Connection from 192.168.139.226 port 36592 on 192.168.139.38 port 22 rdomain ""
+2026-12-29T10:42:49.581758+03:00 ubuntu sshd-session[5737]: Invalid user pentest_user from 192.168.139.226 port 36592
+2026-12-29T10:42:49.586805+03:00 ubuntu sshd-session[5737]: Connection closed by invalid user pentest_user 192.168.139.226 port 36592 [preauth]
+2026-12-29T10:42:59.450405+03:00 ubuntu sudo: pam_unix(sudo:session): session closed for user root
+2026-12-29T10:43:20.625537+03:00 ubuntu sudo: pam_unix(sudo:session): session closed for user root
+2026-12-29T10:44:00.807488+03:00 ubuntu sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=501)
+2026-12-29T10:44:00.809237+03:00 ubuntu sudo: mukisabenezra : TTY=/dev/pts/1 ; PWD=/Users/mukisabenezra/Cyber/network-penetration-siem ; USER=root ; COMMAND=/usr/bin/chmod 644 /Users/mukisabenezra/Cyber/network-penetration-siem/pcaps/attack_traffic.pcap
+2026-12-29T10:44:00.812862+03:00 ubuntu sudo: pam_unix(sudo:session): session closed for user root
+2026-12-29T10:45:05.427856+03:00 ubuntu sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=501)
+2026-12-29T10:45:05.428174+03:00 ubuntu sudo: mukisabenezra : TTY=/dev/pts/1 ; PWD=/Users/mukisabenezra/Cyber/network-penetration-siem ; USER=root ; COMMAND=/usr/bin/chmod 644 /Users/mukisabenezra/Cyber/network-penetration-siem/pcaps/attack_traffic.pcap
+2026-12-29T10:45:05.432359+03:00 ubuntu sudo: pam_unix(sudo:session): session closed for user root
+2026-12-29T10:45:43.312373+03:00 ubuntu sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=501)
+2026-12-29T10:45:43.321616+03:00 ubuntu sudo: mukisabenezra : TTY=/dev/pts/1 ; PWD=/Users/mukisabenezra/Cyber/network-penetration-siem ; USER=root ; COMMAND=/usr/bin/dmesg 
+2026-12-29T10:45:43.321703+03:00 ubuntu sudo: pam_unix(sudo:session): session closed for user root
+2026-12-29T11:17:01.430627+03:00 ubuntu CRON[5860]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-29T11:17:01.446390+03:00 ubuntu CRON[5860]: pam_unix(cron:session): session closed for user root
+2026-12-29T11:32:23.573481+03:00 ubuntu sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=501)
+2026-12-29T11:32:23.581890+03:00 ubuntu sudo: mukisabenezra : TTY=/dev/pts/1 ; PWD=/Users/mukisabenezra/Cyber/network-penetration-siem ; USER=root ; COMMAND=/usr/bin/systemctl reload nginx
+2026-12-29T11:32:23.608618+03:00 ubuntu sudo: pam_unix(sudo:session): session closed for user root

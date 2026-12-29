@@ -1,0 +1,8 @@
+# Digital Forensics Chain of Custody - SHA-256 Checksums
+# Collected UTC: 2026-12-29T08:33:02Z
+ede3d701bfe8c589d1eb18de8dad217568738e8c0599f367a486b7e564bdbe08  /Users/mukisabenezra/Cyber/network-penetration-siem/pcaps/baseline_traffic.pcap
+70ef2c93303ca241196c431442a83e9929a1b76294e69a62be6f9ee8e38e8bfa  /Users/mukisabenezra/Cyber/network-penetration-siem/pcaps/attack_traffic.pcap
+5cf05556dbc410248cbc8510c67ad8e73db291d6f324ee27f49be6f6e3403dca  /Users/mukisabenezra/Cyber/network-penetration-siem/forensics/siem_alerts.json
+4967827f89f97bb7d813f8513ae22cc28e5906a33eb137f2cea13b0c7fb012de  /Users/mukisabenezra/Cyber/network-penetration-siem/forensics/collected_logs/auth.log
+41ab808efce4038372f7fcc72cfc390d6b34077e241ecc9aa07a85a2c215188a  /Users/mukisabenezra/Cyber/network-penetration-siem/forensics/collected_logs/siem_access.log
+efcfcf7cdb61760c039e8624208e05d6b24814d906ca01342afe28deb6e46618  /Users/mukisabenezra/Cyber/network-penetration-siem/forensics/collected_logs/ufw_firewall_acl.txt
