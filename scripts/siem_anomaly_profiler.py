@@ -8,12 +8,11 @@ from pathlib import Path
 
 PROJECT_DIR = Path("/Users/mukisabenezra/Cyber/network-penetration-siem")
 BASELINE_PCAP = PROJECT_DIR / "pcaps" / "baseline_traffic.pcap"
+ATTACK_PCAP = PROJECT_DIR / "pcaps" / "attack_traffic.pcap"
 NGINX_LOG = Path("/var/log/nginx/siem_access.log")
-UFW_LOG = Path("/var/log/ufw.log")
 AUTH_LOG = Path("/var/log/auth.log")
 ALERT_REPORT = PROJECT_DIR / "forensics" / "siem_alerts.json"
 
-# Threat Intelligence & CVE/CVSS Reference Mapping
 THREAT_INTEL_DB = {
     "PORT_SCAN_RECON": {
         "kill_chain_phase": "1. Reconnaissance",
@@ -21,15 +20,15 @@ THREAT_INTEL_DB = {
         "related_cve": "CWE-200 (Exposure of Sensitive Information)",
         "cvss_score": 5.3,
         "severity": "MEDIUM",
-        "intel_note": "Active SYN/port probing detected by perimeter UFW ACLs.",
+        "intel_note": "Active TCP SYN port sweep across closed/filtered ports detected in PCAP.",
     },
     "HTTP_TRAFFIC_SPIKE": {
         "kill_chain_phase": "2. Delivery / Exploitation",
-        "mitre_technique": "T1498 / T1190 - Web Flood & Directory Enumeration",
-        "related_cve": "CVE-2023-44487 (HTTP/2 Rapid Reset / DoS Pattern)",
+        "mitre_technique": "T1498 / T1190 - Web Flood & Service Enumeration",
+        "related_cve": "CVE-2023-44487 (HTTP Rapid Request Spike / DoS Pattern)",
         "cvss_score": 7.5,
         "severity": "HIGH",
-        "intel_note": "Request rate exceeded 3x normal network baseline profile.",
+        "intel_note": "HTTP request volume exceeded 3x normal network baseline profile.",
     },
     "SSH_BRUTE_FORCE": {
         "kill_chain_phase": "3. Exploitation",
@@ -37,7 +36,7 @@ THREAT_INTEL_DB = {
         "related_cve": "CVE-2024-6387 (OpenSSH Signal Handler / Auth Abuse Context)",
         "cvss_score": 8.1,
         "severity": "HIGH",
-        "intel_note": "Repeated authentication failures targeting SSH management plane.",
+        "intel_note": "Repeated failed SSH authentication attempts targeting management plane.",
     },
 }
 
@@ -62,8 +61,42 @@ def calculate_baseline_metrics() -> dict:
         "baseline_pps": pps,
     }
 
-def analyze_nginx_traffic(baseline_pps: float) -> list[dict]:
-    """Detects HTTP traffic spikes above baseline per source IP."""
+def analyze_pcap_port_scans() -> list[dict]:
+    """Detects TCP SYN port scanning across multiple destination ports in attack_traffic.pcap."""
+    alerts = []
+    if not ATTACK_PCAP.exists():
+        return alerts
+
+    result = subprocess.run(
+        ["tcpdump", "-nn", "-r", str(ATTACK_PCAP), "tcp[tcpflags] & tcp-syn != 0"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    probed_ports = defaultdict(set)
+    # Match: IP <src_ip>.<src_port> > 192.168.139.38.<dst_port>: Flags [S]
+    pkt_re = re.compile(r"IP\s+(\d+\.\d+\.\d+\.\d+)\.\d+\s+>\s+192\.168\.139\.38\.(\d+):\s+Flags\s+\[S\]")
+
+    for line in result.stdout.splitlines():
+        m = pkt_re.search(line)
+        if m:
+            src_ip, dst_port = m.group(1), int(m.group(2))
+            probed_ports[src_ip].add(dst_port)
+
+    for src_ip, ports in probed_ports.items():
+        if len(ports) >= 10:
+            intel = THREAT_INTEL_DB["PORT_SCAN_RECON"]
+            alerts.append({
+                "alert_type": "PORT_SCAN_RECON",
+                "source_ip": src_ip,
+                "distinct_ports_probed": len(ports),
+                "sample_ports": sorted(list(ports))[:10],
+                **intel,
+            })
+    return alerts
+
+def analyze_nginx_traffic() -> list[dict]:
+    """Detects HTTP traffic spikes above 3x normal 10-request baseline."""
     alerts = []
     if not NGINX_LOG.exists():
         return alerts
@@ -75,49 +108,17 @@ def analyze_nginx_traffic(baseline_pps: float) -> list[dict]:
         if m:
             ip_counts[m.group(1)] += 1
 
-    # Threshold: more than 25 requests (significantly above ~10-request baseline)
-    threshold = max(25, int(baseline_pps * 15))
+    baseline_requests = 10
+    spike_threshold = baseline_requests * 3  # 30 requests
     for src_ip, count in ip_counts.items():
-        if count > threshold:
+        if count > spike_threshold:
             intel = THREAT_INTEL_DB["HTTP_TRAFFIC_SPIKE"]
             alerts.append({
                 "alert_type": "HTTP_TRAFFIC_SPIKE",
                 "source_ip": src_ip,
                 "observed_requests": count,
-                "baseline_threshold": threshold,
-                **intel,
-            })
-    return alerts
-
-def analyze_ufw_blocks() -> list[dict]:
-    """Detects port scanning / unauthorized access attempts from UFW logs."""
-    alerts = []
-    if not UFW_LOG.exists():
-        return alerts
-
-    blocked_ports = defaultdict(set)
-    blocked_counts = Counter()
-    src_re = re.compile(r"SRC=(\d+\.\d+\.\d+\.\d+)")
-    dpt_re = re.compile(r"DPT=(\d+)")
-
-    for line in UFW_LOG.read_text(errors="ignore").splitlines():
-        if "[UFW BLOCK]" in line:
-            s_match = src_re.search(line)
-            d_match = dpt_re.search(line)
-            if s_match:
-                ip = s_match.group(1)
-                blocked_counts[ip] += 1
-                if d_match:
-                    blocked_ports[ip].add(d_match.group(1))
-
-    for src_ip, count in blocked_counts.items():
-        if count >= 5:
-            intel = THREAT_INTEL_DB["PORT_SCAN_RECON"]
-            alerts.append({
-                "alert_type": "PORT_SCAN_RECON",
-                "source_ip": src_ip,
-                "blocked_packets": count,
-                "probed_ports_sample": sorted(list(blocked_ports[src_ip]))[:10],
+                "baseline_requests": baseline_requests,
+                "spike_threshold": spike_threshold,
                 **intel,
             })
     return alerts
@@ -157,8 +158,8 @@ def run_siem():
     print(f"    Normal Baseline Rate:      {baseline['baseline_pps']} packets/sec")
 
     alerts = []
-    alerts.extend(analyze_ufw_blocks())
-    alerts.extend(analyze_nginx_traffic(baseline["baseline_pps"]))
+    alerts.extend(analyze_pcap_port_scans())
+    alerts.extend(analyze_nginx_traffic())
     alerts.extend(analyze_ssh_auth())
 
     print(f"\n[2] Correlated Security Alerts Detected: {len(alerts)}\n")

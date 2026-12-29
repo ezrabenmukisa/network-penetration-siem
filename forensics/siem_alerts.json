@@ -1,0 +1,58 @@
+{
+  "generated_at_utc": "2026-12-29T08:05:56.171853+00:00",
+  "baseline_profile": {
+    "total_packets": 100,
+    "duration_sec": 15.0,
+    "baseline_pps": 6.67
+  },
+  "total_alerts": 3,
+  "alerts": [
+    {
+      "alert_type": "PORT_SCAN_RECON",
+      "source_ip": "192.168.139.226",
+      "distinct_ports_probed": 87,
+      "sample_ports": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "kill_chain_phase": "1. Reconnaissance",
+      "mitre_technique": "T1046 - Network Service Discovery",
+      "related_cve": "CWE-200 (Exposure of Sensitive Information)",
+      "cvss_score": 5.3,
+      "severity": "MEDIUM",
+      "intel_note": "Active TCP SYN port sweep across closed/filtered ports detected in PCAP."
+    },
+    {
+      "alert_type": "HTTP_TRAFFIC_SPIKE",
+      "source_ip": "192.168.139.226",
+      "observed_requests": 88,
+      "baseline_requests": 10,
+      "spike_threshold": 30,
+      "kill_chain_phase": "2. Delivery / Exploitation",
+      "mitre_technique": "T1498 / T1190 - Web Flood & Service Enumeration",
+      "related_cve": "CVE-2023-44487 (HTTP Rapid Request Spike / DoS Pattern)",
+      "cvss_score": 7.5,
+      "severity": "HIGH",
+      "intel_note": "HTTP request volume exceeded 3x normal network baseline profile."
+    },
+    {
+      "alert_type": "SSH_BRUTE_FORCE",
+      "source_ip": "192.168.139.226",
+      "failed_attempts": 6,
+      "kill_chain_phase": "3. Exploitation",
+      "mitre_technique": "T1110.001 - Brute Force: Password Guessing",
+      "related_cve": "CVE-2024-6387 (OpenSSH Signal Handler / Auth Abuse Context)",
+      "cvss_score": 8.1,
+      "severity": "HIGH",
+      "intel_note": "Repeated failed SSH authentication attempts targeting management plane."
+    }
+  ]
+}
